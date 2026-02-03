@@ -8,5 +8,9 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('my-first-angular-shop');
+  protected readonly title = signal("Kharyl's Merch Shop");
+
+  protected imageUrl(filename: string): string {
+    return '/Images/' + encodeURIComponent(filename);
+  }
 }
