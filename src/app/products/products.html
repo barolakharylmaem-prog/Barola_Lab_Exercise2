@@ -1,0 +1,17 @@
+<div class="products">
+  <h2>Our Products</h2>
+  <div class="product-grid">
+    <div class="product-card" *ngFor="let item of products">
+      <div class="product-image">
+        <img [src]="imageUrl(item.image)" [alt]="item.name" />
+      </div>
+      <h3>{{ item.name }}</h3>
+      <p class="price">Price: ₱{{ item.price }}</p>
+      <p *ngIf="item.available; else outStock" class="availability available">Available</p>
+      <ng-template #outStock>
+        <p class="availability out-of-stock">Out of Stock</p>
+      </ng-template>
+      <button type="button" class="add-to-cart-btn" (click)="addToCart(item)">Add to Cart</button>
+    </div>
+  </div>
+</div>

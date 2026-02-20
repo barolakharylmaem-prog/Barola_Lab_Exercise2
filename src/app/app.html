@@ -6,6 +6,22 @@
       <li><a href="#home">Home</a></li>
       <li><a href="#products">Products</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li class="cart-menu-item">
+        <a href="#cart" (click)="toggleCart(); $event.preventDefault()" class="cart-link">
+          <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" *ngIf="cartItemCount() > 0">
+            {{ cartItemCount() }}
+          </span>
+        </a>
+        <!-- Cart Dropdown -->
+        <div class="cart-dropdown" *ngIf="showCart()">
+          <app-cart></app-cart>
+        </div>
+      </li>
     </ul>
   </div>
 </nav>
@@ -19,69 +35,8 @@
   </section>
 
   <!-- Products Section -->
-  <section id="products" class="products">
-    <h2>Our Products</h2>
-    <div class="product-grid">
-      <!-- Product 1 -->
-      <div class="product-card">
-        <div class="product-image">
-          <img [src]="imageUrl('Classic Cotton T-Shirt.jpg')" alt="Classic Cotton T-Shirt" />
-        </div>
-        <h3>Classic Cotton T-Shirt</h3>
-        <p class="price">₱499</p>
-        <button class="add-to-cart-btn">Add to Cart</button>
-      </div>
-
-      <!-- Product 2 -->
-      <div class="product-card">
-        <div class="product-image">
-          <img [src]="imageUrl('Premium V-Neck T-Shirt.jpg')" alt="Premium V-Neck T-Shirt" />
-        </div>
-        <h3>Premium V-Neck T-Shirt</h3>
-        <p class="price">₱599</p>
-        <button class="add-to-cart-btn">Add to Cart</button>
-      </div>
-
-      <!-- Product 3 -->
-      <div class="product-card">
-        <div class="product-image">
-          <img [src]="imageUrl('Long Sleeve T-Shirt.jpg')" alt="Long Sleeve T-Shirt" />
-        </div>
-        <h3>Long Sleeve T-Shirt</h3>
-        <p class="price">₱699</p>
-        <button class="add-to-cart-btn">Add to Cart</button>
-      </div>
-
-      <!-- Product 4 -->
-      <div class="product-card">
-        <div class="product-image">
-          <img [src]="imageUrl('Classic Pullover Hoodie.jpg')" alt="Classic Pullover Hoodie" />
-        </div>
-        <h3>Classic Pullover Hoodie</h3>
-        <p class="price">₱1,199</p>
-        <button class="add-to-cart-btn">Add to Cart</button>
-      </div>
-
-      <!-- Product 5 -->
-      <div class="product-card">
-        <div class="product-image">
-          <img [src]="imageUrl('Zip-Up Hoodie.jpg')" alt="Zip-Up Hoodie" />
-        </div>
-        <h3>Zip-Up Hoodie</h3>
-        <p class="price">₱1,399</p>
-        <button class="add-to-cart-btn">Add to Cart</button>
-      </div>
-
-      <!-- Product 6 -->
-      <div class="product-card">
-        <div class="product-image">
-          <img [src]="imageUrl('Premium Fleece Hoodie.jpg')" alt="Premium Fleece Hoodie" />
-        </div>
-        <h3>Premium Fleece Hoodie</h3>
-        <p class="price">₱1,599</p>
-        <button class="add-to-cart-btn">Add to Cart</button>
-      </div>
-    </div>
+  <section id="products">
+    <app-products></app-products>
   </section>
 </main>
 
@@ -91,3 +46,6 @@
 </footer>
 
 <router-outlet />
+
+<!-- Global Modal -->
+<app-modal></app-modal>
